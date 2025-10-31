@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌀 التحدي السادس - الدماغ سخنت؟</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      font-family: "Cairo", sans-serif;
+      text-align: center;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      margin-top: 40px;
+      font-size: 2.5rem;
+      animation: glow 1.5s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #55efc4, 0 0 35px #00cec9; }
+    }
+    p {
+      font-size: 1.3rem;
+      margin: 15px;
+    }
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      text-align: center;
+      width: 180px;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      background: #fff;
+      color: #00b894;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00cec9;
+      color: #fff;
+      transform: scale(1.1);
+    }
+    .fake-links {
+      margin-top: 30px;
+    }
+    .fake-links a {
+      display: inline-block;
+      margin: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 1.1rem;
+      border: 2px dashed #fff;
+      padding: 8px 15px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .fake-links a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>🌀 التحدي السادس 🌀</h1>
+  <p>لو وصلت لهنا فإنت جامدة أوي 😏</p>
+  <p>بس المرة دي السؤال عايز شوية تركيز 👀</p>
+  <p><em>"عدد الفتحات اللي موجودة في العلبة اللي كنا بنحط فيها الدواء لتيتا + عدد حروف كلمة"بعلبك"</em></p>
+
+  <div class="fake-links">
+    <a href="wrong1.html">لينك 1</a>
+    <a href="wrong2.html">لينك 2</a>
+    <a href="wrong3.html">لينك 3</a>
+    <a href="wrong4.html">لينك 4</a>
+    <a href="wrong5.html">لينك 5</a>
+    <a href="wrong6.html">لينك 6</a>
+  </div>
+
+  <p>جربي تكتبي الرقم السري هنا 👇</p>
+  <input type="number" id="codeInput" placeholder="الرقم السري">
+  <button onclick="checkCode()">ادخلي</button>
+
+  <p id="msg"></p>
+
+  <script>
+    function checkCode() {
+      let code = document.getElementById("codeInput").value;
+      let msg = document.getElementById("msg");
+
+      // عدد الحروف في كلمة "تحدي" = 4
+      // رقم التحدي اللي قبله = 5
+      // الناتج = 9
+      if (code == 19) {
+        msg.innerHTML = "🔥 صح يا عبقرية! جاري نقلك للتحدي اللي بعده...";
+        setTimeout(() => {
+          window.location.href = "challenge7.html";
+        }, 2000);
+      } else {
+        msg.innerHTML = "😜 لأ يا دماغ! الرقم غلط، جربي تاني 😉";
+      }
+    }
+  </script>
+</body>
+</html>

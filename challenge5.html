@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🤯 التحدي الخامس - اختبار الفهلوة 🤯</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0984e3, #6c5ce7);
+      font-family: "Cairo", sans-serif;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 2.5rem;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #74b9ff, 0 0 35px #a29bfe; }
+    }
+
+    p {
+      font-size: 1.3rem;
+      margin: 15px;
+    }
+
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      text-align: center;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      background: white;
+      color: #6c5ce7;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #a29bfe;
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    #msg {
+      margin-top: 15px;
+      font-size: 1.2rem;
+    }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #ffeaa7;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤯 التحدي الخامس 🤯</h1>
+  <p>المهمة دي محتاجة <strong>فهلوة مصرية أصلية</strong> 😎</p>
+  <p>السؤال بيقول:</p>
+  <p><strong>راجل ماشي على كوبري قصر النيل وشاف تمثالين أسود، عددهم كام؟</strong></p>
+
+  <input type="number" id="ans" placeholder="اكتب الإجابة">
+  <button onclick="check()">تحقّق</button>
+  <p id="msg"></p>
+
+  <p class="hint">💡 تلميح بسيط: مش شرط تبص على اللي قدامك بس 😏</p>
+
+  <script>
+    function check() {
+      let answer = document.getElementById("ans").value;
+      let msg = document.getElementById("msg");
+
+      if (answer == 4) {
+        msg.innerHTML = "👏 تمام يا فهلوة! الاتنين في أول الكوبري واتنين في آخره 🦁🦁🦁🦁";
+        setTimeout(() => {
+          window.location.href = "challenge6.html";
+        }, 2500);
+      } else {
+        msg.innerHTML = "😜 لأ يا دماغ! بص كويس على الاتجاه التاني كمان!";
+      }
+    }
+  </script>
+</body>
+</html>

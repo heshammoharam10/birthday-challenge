@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 التحدي التاسع - سؤال IQ</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #55efc4, #00b894);
+      font-family: "Cairo", sans-serif;
+      text-align: center;
+      color: #2d3436;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+    h1 {
+      margin-top: 40px;
+      font-size: 2.3rem;
+      animation: glow 1.5s infinite alternate;
+      color: #fff;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #81ecec, 0 0 35px #74b9ff; }
+    }
+    p {
+      font-size: 1.2rem;
+      color: #fff;
+    }
+    input[type="number"] {
+      padding: 10px 15px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: none;
+      margin-top: 20px;
+      width: 100px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      margin-left: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #fff;
+      color: #00b894;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00b894;
+      color: white;
+      transform: scale(1.05);
+    }
+    #msg {
+      margin-top: 30px;
+      font-size: 1.3rem;
+      min-height: 40px;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 التحدي التاسع 💡</h1>
+  <p>اكتبي الإجابة الصحيحة لسؤال IQ:</p>
+  <p>ما هو الرقم التالي في التسلسل؟ <br> 2, 3, 5, 7, ?</p>
+
+  <input type="number" id="answer" placeholder="اكتبي الرقم">
+  <button onclick="check()">تحقق</button>
+
+  <p id="msg"></p>
+
+  <script>
+    const correct = 11;
+    const msg = document.getElementById("msg");
+    const answerInput = document.getElementById("answer");
+
+    const funnyMessages = [
+      "😂 لأ لأ.. الرقم ده خلص دماغك؟ جربي تاني!",
+      "😜 مش ده يا شاطرة! الرقم غلط!",
+      "🤪 آه دي مغامرة! الرقم ده مش الصح",
+      "🙃 مش قادرين على ده؟ جربي تاني!",
+      "😏 الرقم ده عايزلك دماغ حامية أكتر!"
+    ];
+
+    function check() {
+      const val = parseInt(answerInput.value);
+      if(val === correct) {
+        msg.innerHTML = "🎉 صح! الإجابة كانت " + correct + " 😍<br>جاهزة للتحدي الأخير؟";
+        setTimeout(() => {
+          window.location.href = "challenge10.html";
+        }, 2500);
+      } else {
+        const randomIndex = Math.floor(Math.random() * funnyMessages.length);
+        msg.innerHTML = funnyMessages[randomIndex];
+        answerInput.value = "";
+      }
+    }
+  </script>
+</body>
+</html>

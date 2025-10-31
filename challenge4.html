@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔥 التحدي الرابع - لو دماغك حامية 🔥</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff7675, #d63031);
+      color: #fff;
+      text-align: center;
+      font-family: "Cairo", sans-serif;
+      padding: 30px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-top: 20px;
+      animation: shake 1s infinite alternate;
+    }
+    @keyframes shake {
+      from { transform: rotate(-2deg); }
+      to { transform: rotate(2deg); }
+    }
+    p {
+      font-size: 1.3rem;
+      margin: 15px;
+    }
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      width: 180px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      background: #fff;
+      color: #d63031;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ffeaa7;
+      color: #000;
+      transform: scale(1.1);
+    }
+    #msg {
+      margin-top: 15px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔥 التحدي الرابع 🔥</h1>
+  <p>لحد دلوقتي تمام... بس التحدي ده محتاج تركيز جامد 😏</p>
+  <p>السؤال بيقول:</p>
+  <p><strong>لو عندك 5 شمعات واتطفت منهم 2، يبقى عندك كام شمعة فاضلين؟</strong></p>
+
+  <input type="number" id="answer" placeholder="اكتب الإجابة هنا">
+  <button onclick="check()">تحقّق</button>
+  <p id="msg"></p>
+
+  <script>
+    function check() {
+      let ans = document.getElementById("answer").value;
+      let msg = document.getElementById("msg");
+      if (ans == 2) {
+        msg.innerHTML = "👏 تمام يا نجم! اللي اتطفت هما اللي فاضلين 😂";
+        setTimeout(() => {
+          window.location.href = "challenge5.html";
+        }, 2500);
+      } else {
+        msg.innerHTML = "😜 لأ يا ذكية، فكّري تاني... الشمع اللي ولع خلص!";
+      }
+    }
+  </script>
+</body>
+</html>

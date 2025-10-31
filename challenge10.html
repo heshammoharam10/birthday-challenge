@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 التحدي العاشر - مفاجأة عيد الميلاد!</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fd79a8, #e84393);
+      font-family: "Cairo", sans-serif;
+      text-align: center;
+      color: white;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      animation: glow 1.5s infinite alternate;
+      text-shadow: 0 0 20px #fff, 0 0 40px #ffeaa7;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 35px #ffeaa7, 0 0 50px #fab1a0; }
+    }
+    p {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: #fff;
+      text-shadow: 0 0 10px #fff;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 15px;
+      background: #fff;
+      color: #e84393;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e84393;
+      color: white;
+      transform: scale(1.15);
+    }
+    #confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      opacity: 0.9;
+      animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 مفاجأة عيد الميلاد! 💖</h1>
+  <p>يا أغلى أخت في حياتي… كل سنة وأنتِ أحلى فرحة 💕<br>
+     أتمنى لكِ أيام كلها سعادة وضحك وحب 😍</p>
+  <button onclick="showConfetti()">اضغطي للمفاجأة 🎉</button>
+
+  <div id="confetti"></div>
+
+  <script>
+    function showConfetti() {
+      const confettiContainer = document.getElementById('confetti');
+
+      // نعمل confetti أكتر وأكثر تأثير
+      for(let i=0; i<200; i++) {
+        let confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        confetti.style.width = (8 + Math.random() * 8) + 'px';
+        confetti.style.height = confetti.style.width;
+        confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+        confettiContainer.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 6000);
+      }
+
+      // رسالة نهائية مؤثرة مع عنصر المفاجأة
+      alert("🎉🎉 كل سنة وأنتِ فرحتي الكبيرة! 💖✨\nأتمنى لكِ عيد ميلاد مليء بالحب والضحك والسعادة 😍\n💌 وهديتك النهاردة موجودة في مكان أحلامك 🌟");
+
+      // فتح الرابط في تاب جديد بعد 0.5 ثانية
+      setTimeout(() => {
+        window.open("https://www.youtube.com/watch?v=KbtwC_0Uh40&list=RDKbtwC_0Uh40&start_radio=1", "_blank");
+      }, 500);
+    }
+  </script>
+</body>
+</html>
